@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+  <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-xs">
+    <h2 class="text-2xl font-bold text-center text-gray-800 mb-4">Калькулятор</h2>
+    <input type="text" id="display" class="w-full p-2 mb-4 border border-gray-300 rounded-md text-right text-lg" readonly>
+    <div class="grid grid-cols-4 gap-2">
+      <button onclick="clearDisplay()" class="col-span-2 bg-red-500 text-white p-2 rounded-md hover:bg-red-600">C</button>
+      <button onclick="appendToDisplay('/')" class="bg-gray-200 p-2 rounded-md hover:bg-gray-300">/</button>
+      <button onclick="appendToDisplay('*')" class="bg-gray-200 p-2 rounded-md hover:bg-gray-300">×</button>
+      <button onclick="appendToDisplay('7')" class="bg-gray-200 p-2 rounded-md hover:bg-gray-300">7</button>
+      <button onclick="appendToDisplay('8')" class="bg-gray-200 p-2 rounded-md hover:bg-gray-300">8</button>
+      <button onclick="appendToDisplay('9')" class="bg-gray-200 p-2 rounded-md hover:bg-gray-300">9</button>
+      <button onclick="appendToDisplay('-')" class="bg-gray-200 p-2 rounded-md hover:bg-gray-300">-</button>
+      <button onclick="appendToDisplay('4')" class="bg-gray-200 p-2 rounded-md hover:bg-gray-300">4</button>
+      <button onclick="appendToDisplay('5')" class="bg-gray-200 p-2 rounded-md hover:bg-gray-300">5</button>
+      <button onclick="appendToDisplay('6')" class="bg-gray-200 p-2 rounded-md hover:bg-gray-300">6</button>
+      <button onclick="appendToDisplay('+')" class="bg-gray-200 p-2 rounded-md hover:bg-gray-300">+</button>
+      <button onclick="appendToDisplay('1')" class="bg-gray-200 p-2 rounded-md hover:bg-gray-300">1</button>
+      <button onclick="appendToDisplay('2')" class="bg-gray-200 p-2 rounded-md hover:bg-gray-300">2</button>
+      <button onclick="appendToDisplay('3')" class="bg-gray-200 p-2 rounded-md hover:bg-gray-300">3</button>
+      <button onclick="calculate()" class="row-span-2 bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600">=</button>
+      <button onclick="appendToDisplay('0')" class="col-span-2 bg-gray-200 p-2 rounded-md hover:bg-gray-300">0</button>
+      <button onclick="appendToDisplay('.')" class="bg-gray-200 p-2 rounded-md hover:bg-gray-300">.</button>
+    </div>
+  </div>
+
+  <script>
+    let display = document.getElementById('display');
+
+    function appendToDisplay(value) {
+      display.value += value;
+    }
+
+    function clearDisplay() {
+      display.value = '';
+    }
+
+    function calculate() {
+      try {
+        display.value = eval(display.value) || '';
+      } catch {
+        display.value = 'Ошибка';
+        setTimeout(clearDisplay, 1000);
+      }
+    }
+  </script>
+</body>
+</html>
